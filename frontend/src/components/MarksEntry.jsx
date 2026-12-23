@@ -265,104 +265,103 @@ export default function MarksEntry({ student, subjects, passPercent, onSave }) {
                       <select
                         aria-label={`${s.name} half yearly grade`}
                         {...register(`marks.${s.id}.0`)}
-                      className={`${cellCls} border-amber-300 font-bold bg-white cursor-pointer`}
+                        className={`${cellCls} border-amber-300 font-bold bg-white cursor-pointer`}
                       >
-                      <option value="">- Select Grade -</option>
-                      <option value="A">Grade A</option>
-                      <option value="B">Grade B</option>
-                      <option value="C">Grade C</option>
-                    </select>
-                  </td>
-                    {/* Annual Grade */ }
-                <td className="border border-slate-300 p-1" colSpan={2}>
-                      <select
-                    aria-label={`${s.name} annual grade`}
-                    {...register(`marks.${s.id}.2`)}
-                  className={`${cellCls} border-amber-300 font-bold bg-white cursor-pointer`}
-                      >
-                  <option value="">- Select Grade -</option>
-                  <option value="A">Grade A</option>
-                  <option value="B">Grade B</option>
-                  <option value="C">Grade C</option>
-                </select>
+                        <option value="">- Select Grade -</option>
+                        <option value="A">Grade A</option>
+                        <option value="B">Grade B</option>
+                        <option value="C">Grade C</option>
+                      </select>
                     </td>
-          {/* Grade Preview */}
-          <td className="whitespace-nowrap border border-slate-300 px-2 py-1 text-center font-bold text-amber-900">
-            {currentGrade ? `Grade: ${currentGrade.toUpperCase()}` : "-"}
-          </td>
-        </tr>
-        );
+                    {/* Annual Grade */}
+                    <td className="border border-slate-300 p-1" colSpan={2}>
+                      <select
+                        aria-label={`${s.name} annual grade`}
+                        {...register(`marks.${s.id}.2`)}
+                        className={`${cellCls} border-amber-300 font-bold bg-white cursor-pointer`}
+                      >
+                        <option value="">- Select Grade -</option>
+                        <option value="A">Grade A</option>
+                        <option value="B">Grade B</option>
+                        <option value="C">Grade C</option>
+                      </select>
+                    </td>
+                    {/* Grade Preview */}
+                    <td className="whitespace-nowrap border border-slate-300 px-2 py-1 text-center font-bold text-amber-900">
+                      {currentGrade ? `Grade: ${currentGrade.toUpperCase()}` : "-"}
+                    </td>
+                  </tr>
+                );
               })}
-      </tbody>
-    </table>
-      </div >
+          </tbody>
+        </table>
+      </div>
 
-    {/* Live Preview Summary Bar */ }
-    < div className = "rounded-lg bg-[var(--color-ink)]/10 p-3 font-semibold text-slate-800" aria - live="polite" >
-    {
-      result.any ? (
-        <div>
-          <span className="text-xs uppercase tracking-wide text-slate-500 block mb-1">
-            Live Preview ({isStage2 ? "Stage 2: Combined G. Total" : "Stage 1: Half Yearly"}):
-          </span>
-          {isStage2 ? (
-            <>
-              Total: {formatNumber(result.totals.grandMO)} / {formatNumber(result.totals.grandMM)} ·{" "}
-              {formatNumber(result.percentage)}% · Division: {result.division} · Result:{" "}
-              <span className={resultClass}>{result.result}</span>
-            </>
-          ) : (
-            <>
-              Total: {formatNumber(result.totals.hyTotal)} / {formatNumber(result.totals.hyMM)} ·{" "}
-              {formatNumber(result.percentage)}% · Division: {result.division} · Result:{" "}
-              <span className={resultClass}>{result.result}</span>
-            </>
-          )}
-        </div>
-      ) : (
-        <span className="text-slate-500 font-normal text-sm">
-          Enter marks above to preview totals, percentage, division, and result.
-        </span>
-      )
-    }
-      </div >
-
-  {
-    errorList.length > 0 && (
-      <ul role="alert" className="list-disc rounded-lg bg-red-50 py-2 pl-7 pr-3 text-sm text-red-700">
-        {errorList.map((e) => (
-          <li key={e}>{e}</li>
-        ))}
-      </ul>
-    )
-  }
-
-    < p className = "text-xs text-slate-500" >
-        • Column II is practical mark(can remain empty).
-        < br />
-        • Red box indicates entered marks exceed subject M.M.
-        < br />
-        • Position in Class is filled manually on the printed report card.
-      </p >
-
-    <div className="flex flex-wrap items-center gap-3">
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="rounded-lg bg-[var(--color-ink)] px-5 py-2 font-semibold text-white hover:opacity-90 disabled:opacity-50"
+      {/* Live Preview Summary Bar */}
+      <div
+        className="rounded-lg bg-[var(--color-ink)]/10 p-3 font-semibold text-slate-800"
+        aria-live="polite"
       >
-        {isSubmitting ? "Saving…" : "Save marks / अंक सहेजें"}
-      </button>
-      {message.text && (
-        <span
-          role="status"
-          className={`text-sm font-semibold ${message.type === "ok" ? "text-green-700" : "text-red-600"
-            }`}
-        >
-          {message.text}
-        </span>
+        {result.any ? (
+          <div>
+            <span className="text-xs uppercase tracking-wide text-slate-500 block mb-1">
+              Live Preview ({isStage2 ? "Stage 2: Combined G. Total" : "Stage 1: Half Yearly"}):
+            </span>
+            {isStage2 ? (
+              <>
+                Total: {formatNumber(result.totals.grandMO)} / {formatNumber(result.totals.grandMM)} ·{" "}
+                {formatNumber(result.percentage)}% · Division: {result.division} · Result:{" "}
+                <span className={resultClass}>{result.result}</span>
+              </>
+            ) : (
+              <>
+                Total: {formatNumber(result.totals.hyTotal)} / {formatNumber(result.totals.hyMM)} ·{" "}
+                {formatNumber(result.percentage)}% · Division: {result.division} · Result:{" "}
+                <span className={resultClass}>{result.result}</span>
+              </>
+            )}
+          </div>
+        ) : (
+          <span className="text-slate-500 font-normal text-sm">
+            Enter marks above to preview totals, percentage, division, and result.
+          </span>
+        )}
+      </div>
+
+      {errorList.length > 0 && (
+        <ul role="alert" className="list-disc rounded-lg bg-red-50 py-2 pl-7 pr-3 text-sm text-red-700">
+          {errorList.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
       )}
-    </div>
-    </form >
+
+      <p className="text-xs text-slate-500">
+        • Column II is practical mark (can remain empty).
+        <br />
+        • Red box indicates entered marks exceed subject M.M.
+        <br />
+        • Position in Class is filled manually on the printed report card.
+      </p>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="rounded-lg bg-[var(--color-ink)] px-5 py-2 font-semibold text-white hover:opacity-90 disabled:opacity-50"
+        >
+          {isSubmitting ? "Saving…" : "Save marks / अंक सहेजें"}
+        </button>
+        {message.text && (
+          <span
+            role="status"
+            className={`text-sm font-semibold ${message.type === "ok" ? "text-green-700" : "text-red-600"
+              }`}
+          >
+            {message.text}
+          </span>
+        )}
+      </div>
+    </form>
   );
 }
